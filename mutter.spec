@@ -12,6 +12,14 @@
 %global major_version %%(echo %{version} | cut -d '.' -f1 | cut -d '~' -f 1)
 %global tarball_version %%(echo %{version} | tr '~' '.')
 
+%ifarch riscv64
+# The debuginfo failed to read on riscv64
+# Disable automatic creation of compressed debug packages (dwz/debugedit)
+# This prevents the Bad string pointer index error.
+%define debug_package %{nil}
+%define __debug_install_post %{nil}
+%endif
+
 Name:          mutter
 Version:       49.1.1
 Release:       %autorelease
